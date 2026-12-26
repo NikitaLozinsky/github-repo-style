@@ -17,7 +17,7 @@
 
 ## English
 
-Give an agent the [PathfinderToolkit](https://github.com/NikitaLozinsky/PathfinderToolkit) publishing checklist. It inspects existing files and metadata before proposing changes.
+Use this skill to help newcomers understand your project and run it for the first time. The agent reads your repository, then uses the layout in [SKILL.md](SKILL.md) to document features, installation and tests in English and Russian. All instructions and diagram styles are included.
 
 ### Features
 
@@ -45,14 +45,14 @@ flowchart LR
 
 ### Installation
 
-For agents that read ~/.agents/skills, run in PowerShell with Git installed. Use the first command for a new installation and the second for updates.
+The skill itself needs only [SKILL.md](SKILL.md). For an agent that reads `~/.agents/skills`, use Git in PowerShell or Bash. Run the first command once and the second for future updates. If your agent uses another directory, replace the destination in both commands.
 
 ```powershell
 git clone https://github.com/NikitaLozinsky/github-repo-style.git "$HOME/.agents/skills/github-repo-style"
 git -C "$HOME/.agents/skills/github-repo-style" pull --ff-only
 ```
 
-Start a new agent session in your target project and use the example above. GitHub operations require authenticated GitHub CLI access. Review the [checklist](SKILL.md) and licensing before publishing.
+Start a new session in your project and try the example above. You can prepare files locally without GitHub access. To publish or edit repository settings, authorize the agent to use GitHub CLI or a connected GitHub integration. The skill preserves your existing license.
 
 ### Source, verification and history
 
@@ -68,7 +68,7 @@ Checks cover skill metadata and documentation structure. They do not run an agen
 
 ## Русский
 
-Передайте агенту правила оформления [PathfinderToolkit](https://github.com/NikitaLozinsky/PathfinderToolkit). Сначала агент проверит файлы и настройки репозитория.
+Навык помогает подготовить репозиторий для тех, кто видит ваш проект впервые. Агент изучает файлы проекта и по [инструкции](SKILL.md) описывает на английском и русском, что умеет проект, как его установить и как проверить первый запуск. Шаблон README и оформление схем уже включены в навык.
 
 ### Возможности
 
@@ -96,14 +96,14 @@ flowchart LR
 
 ### Установка
 
-Для агентов с поддержкой ~/.agents/skills выполните команды в PowerShell с установленным Git. Первая команда устанавливает навык, вторая обновляет его.
+Для работы навыка достаточно файла [SKILL.md](SKILL.md). Если агент читает `~/.agents/skills`, установите навык через Git в PowerShell или Bash. Первую команду выполните один раз, вторую используйте для обновлений. Если агент использует другой каталог, замените путь в обеих командах.
 
 ```powershell
 git clone https://github.com/NikitaLozinsky/github-repo-style.git "$HOME/.agents/skills/github-repo-style"
 git -C "$HOME/.agents/skills/github-repo-style" pull --ff-only
 ```
 
-Откройте новую сессию агента в целевом проекте и используйте пример выше. Для операций с GitHub нужна авторизация в GitHub CLI. Перед публикацией проверьте [правила](SKILL.md) и лицензию.
+Откройте новую сессию агента в своём проекте и попробуйте запрос из примера выше. Для подготовки файлов доступ к GitHub не нужен. Для публикации или изменения настроек предоставьте агенту доступ через GitHub CLI или подключённую интеграцию GitHub. Навык сохраняет действующую лицензию проекта.
 
 ### Исходники, проверка и история
 

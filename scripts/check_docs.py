@@ -11,6 +11,14 @@ assert re.search(r"^description: .+", header[1], re.M)
 readme = (root / "README.md").read_text(encoding="utf-8")
 assert "## English" in readme and "## Русский" in readme
 assert readme.count("```mermaid") == 2
+# The skill must work without an example repository or a particular home directory.
+for text in (skill, readme):
+    assert not re.search(r"(?i)(?:[a-z]:[\\/]+users[\\/]|/(?:home|users)/)[\w.-]+", text)
+repo_links = r"(?i)github\.com/([\w.-]+)/([\w.-]+)"
+assert not re.search(repo_links, skill)
+for owner, repo in re.findall(repo_links, readme):
+    assert repo.removesuffix(".git") == "github-repo-style", repo
+    assert owner.casefold() not in skill.casefold(), owner
 for path in re.findall(r"\]\(([^)]+)\)", readme):
     if not path.startswith(("#", "https://")):
         assert (root / path).is_file(), path
